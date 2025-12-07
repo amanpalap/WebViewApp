@@ -1,36 +1,244 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# WebView Container App
 
-# Getting Started
+A production-ready React Native WebView container app for loading external websites with comprehensive security, error handling, and user experience features.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+✅ **Production Ready**
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- Comprehensive error handling with user-friendly error screens
+- Loading states with progress indicators
+- URL validation and sanitization
+- Security configurations for iOS and Android
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+✅ **Security**
 
-```sh
-# Using npm
-npm start
+- URL validation and domain restrictions
+- Configurable HTTPS enforcement
+- Safe browsing protections
+- App Transport Security (ATS) configuration
 
-# OR using Yarn
-yarn start
+✅ **User Experience**
+
+- Pull-to-refresh functionality
+- Loading progress indicators
+- Responsive design with safe area handling
+- Cross-platform compatibility (iOS & Android)
+
+✅ **Developer Experience**
+
+- TypeScript support
+- Modular architecture
+- Easy configuration
+- Comprehensive documentation
+
+## Quick Start
+
+1. **Install Dependencies**
+
+   ```bash
+   npm install
+   ```
+
+2. **Configure Your Website**
+   Edit `src/config/appConfig.ts`:
+
+   ```typescript
+   export const appConfig: AppConfig = {
+     defaultURL: 'https://your-website.com', // Change this!
+     appName: 'Your App Name',
+     // ... other settings
+   };
+   ```
+
+3. **Run the App**
+
+   ```bash
+   # iOS
+   npm run ios
+
+   # Android
+   npm run android
+   ```
+
+## Configuration
+
+### Basic Configuration
+
+The main configuration is in `src/config/appConfig.ts`. Here are the key settings you can modify:
+
+```typescript
+export const appConfig: AppConfig = {
+  // Your target website URL
+  defaultURL: 'https://your-website.com',
+
+  // App branding
+  appName: 'Your App Name',
+
+  // Security: Restrict navigation to specific domains (optional)
+  allowedDomains: ['your-website.com', 'subdomain.your-website.com'],
+
+  // Features
+  enablePullToRefresh: true,
+  enableJavaScript: true,
+  enableLocalStorage: true,
+  enableCache: true,
+
+  // Custom user agent (optional)
+  customUserAgent: 'YourApp/1.0.0',
+};
 ```
 
-## Step 2: Build and run your app
+### Advanced Configuration
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+For more advanced WebView settings, modify the WebView configuration in `src/config/webViewConfig.ts`:
+
+```typescript
+export const defaultWebViewConfig: WebViewConfig = {
+  javaScriptEnabled: true,
+  domStorageEnabled: true,
+  allowsInlineMediaPlayback: true,
+  // ... other WebView settings
+};
+```
+
+## Security Configuration
+
+### iOS Security (Info.plist)
+
+The app is configured to allow external web content loading. For production apps, consider:
+
+1. **Domain-specific ATS exceptions** instead of allowing all domains
+2. **Certificate pinning** for additional security
+3. **Content Security Policy** restrictions
+
+### Android Security
+
+- Internet permissions are automatically included
+- Network security configuration can be added in `android/app/src/main/res/xml/`
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── WebViewContainer.tsx    # Main WebView component
+│   ├── LoadingScreen.tsx       # Loading state UI
+│   └── ErrorScreen.tsx         # Error handling UI
+├── config/
+│   ├── appConfig.ts           # Main app configuration
+│   └── webViewConfig.ts       # WebView-specific settings
+└── utils/
+    └── urlValidator.ts        # URL validation utilities
+```
+
+## Customization
+
+### Changing the Target URL
+
+1. Open `src/config/appConfig.ts`
+2. Update the `defaultURL` field
+3. Optionally configure `allowedDomains` for restricted navigation
+
+### Styling and Branding
+
+- **Loading Screen**: Edit `src/components/LoadingScreen.tsx`
+- **Error Screen**: Edit `src/components/ErrorScreen.tsx`
+- **App Icons**: Replace files in `ios/WebViewApp/Images.xcassets/` and `android/app/src/main/res/mipmap-*/`
+
+### Adding Custom Features
+
+The modular architecture makes it easy to add features:
+
+1. **Navigation Controls**: Add back/forward buttons to the WebView container
+2. **Custom Headers**: Modify WebView configuration to include custom headers
+3. **Deep Linking**: Add URL scheme handling in the app configuration
+4. **Analytics**: Add tracking in the navigation state change handlers
+
+## Building for Production
+
+### iOS
+
+1. **Update Bundle Identifier**: Change in Xcode project settings
+2. **Configure App Store Icons**: Update `ios/WebViewApp/Images.xcassets/`
+3. **Review ATS Settings**: Consider restricting to specific domains
+4. **Test on Device**: Always test on physical devices
 
 ### Android
 
-```sh
-# Using npm
-npm run android
+1. **Update Package Name**: Change in `android/app/build.gradle`
+2. **Configure App Icons**: Update files in `android/app/src/main/res/mipmap-*/`
+3. **Generate Signed APK**: Follow React Native documentation
+4. **Test on Various Devices**: Test different screen sizes and Android versions
+
+## Troubleshooting
+
+### Common Issues
+
+1. **WebView not loading**
+
+   - Check network connectivity
+   - Verify URL in configuration
+   - Check iOS ATS settings for HTTPS requirements
+
+2. **JavaScript not working**
+
+   - Ensure `javaScriptEnabled: true` in configuration
+   - Check for Content Security Policy restrictions on target site
+
+3. **Domain restrictions not working**
+   - Verify `allowedDomains` configuration
+   - Check URL validation logic in `urlValidator.ts`
+
+### Debug Mode
+
+Enable detailed logging by adding console logs in:
+
+- `src/components/WebViewContainer.tsx` (navigation events)
+- `App.tsx` (error handling)
+
+## Testing
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+The app includes basic render tests. For more comprehensive testing:
+
+1. Add WebView interaction tests
+2. Test URL validation logic
+3. Test error handling scenarios
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Add tests for new features
+4. Submit a pull request
+
+## License
+
+This project is open source. See LICENSE file for details.
+
+## Support
+
+For issues and questions:
+
+1. Check the troubleshooting section above
+2. Review React Native WebView documentation
+3. Open an issue on the repository
+
+---
+
+**Note**: This is a production-ready template. Make sure to customize the configuration, branding, and security settings for your specific use case before deploying to app stores.
 
 # OR using Yarn
+
 yarn android
-```
+
+````
 
 ### iOS
 
@@ -40,7 +248,7 @@ The first time you create a new project, run the Ruby bundler to install CocoaPo
 
 ```sh
 bundle install
-```
+````
 
 Then, and every time you update your native dependencies, run:
 
